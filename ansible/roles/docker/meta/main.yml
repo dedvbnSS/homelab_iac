@@ -1,0 +1,15 @@
+---
+galaxy_info:
+  role_name: docker
+  namespace: dedvbnss
+  author: dedvbnSS
+  description: Installs Docker Engine and the Compose plugin from the official Docker repository.
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Ubuntu
+      versions: [noble]
+    - name: Debian
+      versions: [bookworm]
+  galaxy_tags: [docker, containers, compose]
+dependencies: []

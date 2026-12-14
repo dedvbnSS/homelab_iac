@@ -1,0 +1,18 @@
+---
+# Values for every host. Override per group in group_vars/<group>.yml.
+
+common_timezone: Europe/Kyiv
+common_ntp_servers:
+  - 0.pool.ntp.org
+  - 1.pool.ntp.org
+
+# Apt-Cacher-NG in the lab; leave empty to download packages directly.
+common_apt_proxy: ""
+
+# Admin accounts: name + public SSH keys. Keys only, password login is disabled.
+common_admin_users: []
+#  - name: daniil
+#    ssh_keys:
+#      - "ssh-ed25519 AAAA... daniil@laptop"
+
+docker_users: "{{ common_admin_users | map(attribute='name') | list }}"

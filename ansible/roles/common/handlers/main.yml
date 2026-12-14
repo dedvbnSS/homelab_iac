@@ -1,0 +1,12 @@
+---
+- name: Restart chrony
+  ansible.builtin.service:
+    name: chrony
+    state: restarted
+
+# restarted, not reloaded: reload fails when ssh.service is socket-activated
+# and not running yet. Open SSH sessions, including Ansible's, survive a restart.
+- name: Reload sshd
+  ansible.builtin.service:
+    name: ssh
+    state: restarted

@@ -1,0 +1,77 @@
+---
+- name: Verify base configuration
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Read node_exporter metrics
+      ansible.builtin.uri:
+        url: http://127.0.0.1:9100/metrics
+        return_content: true
+      register: metrics
+
+    - name: Check that node_exporter serves systemd and textfile metrics
+      ansible.builtin.assert:
+        that:
+          - "'node_systemd_unit_state' in metrics.content"
+          - "'node_textfile_scrape_error' in metrics.content"
+
+    - name: Read the timezone
+      ansible.builtin.command: timedatectl show --property=Timezone --value
+      register: tz
+      changed_when: false
+
+    - name: Check the timezone
+      ansible.builtin.assert:
+        that: tz.stdout == "Europe/Kyiv"
+
+    - name: Read the effective sshd config
+      ansible.builtin.command: /usr/sbin/sshd -T
+      register: sshd
+      changed_when: false
+
+    - name: Check sshd hardening
+      ansible.builtin.assert:
+        that:
+          - "'passwordauthentication no' in sshd.stdout_lines"
+          - "'permitrootlogin no' in sshd.stdout_lines"
+
+    - name: Gather service states
+      ansible.builtin.service_facts:
+
+    - name: Check chrony and node_exporter are running
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['chrony.service'].state == 'running'
+          - ansible_facts.services['node_exporter.service'].state == 'running'
+
+    - name: Check the admin user can sudo without a password
+      ansible.builtin.command: sudo -n -u tester sudo -n true
+      changed_when: false
+
+- name: Verify Docker hosts
+  hosts: docker_hosts
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Read Docker info
+      ansible.builtin.command: docker info --format '{{ "{{" }} .LoggingDriver {{ "}}" }}'
+      register: docker_info
+      changed_when: false
+
+    - name: Check the logging driver from daemon.json
+      ansible.builtin.assert:
+        that: docker_info.stdout == "json-file"
+
+    - name: Run a container through the Compose plugin
+      ansible.builtin.command: docker compose version
+      changed_when: false
+
+    - name: Read tester's groups
+      ansible.builtin.command: id -nG tester
+      register: tester_groups
+      changed_when: false
+
+    - name: Check tester is in the docker group
+      ansible.builtin.assert:
+        that: "'docker' in tester_groups.stdout.split()"

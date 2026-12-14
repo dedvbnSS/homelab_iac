@@ -1,0 +1,23 @@
+---
+# Example of the inventory Terraform generates (terraform/inventory.tf).
+# The real inventory/hosts.yml is git-ignored; create it after apply with:
+#   terraform -chdir=terraform output -raw ansible_inventory > ansible/inventory/hosts.yml
+all:
+  vars:
+    ansible_user: ansible
+  hosts:
+    app-01:
+      ansible_host: 10.10.0.31
+    app-02:
+      ansible_host: 10.10.0.32
+    mon-01:
+      ansible_host: 10.10.0.21
+  children:
+    docker_hosts:
+      hosts:
+        app-01: {}
+        app-02: {}
+        mon-01: {}
+    monitoring:
+      hosts:
+        mon-01: {}

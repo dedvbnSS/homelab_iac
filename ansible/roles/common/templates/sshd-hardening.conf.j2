@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+PasswordAuthentication {{ 'yes' if common_ssh_password_authentication else 'no' }}
+KbdInteractiveAuthentication no
+PermitRootLogin {{ common_ssh_permit_root_login }}
+X11Forwarding no
+MaxAuthTries 3
+ClientAliveInterval 300
+ClientAliveCountMax 2

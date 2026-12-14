@@ -1,0 +1,34 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+# In GitLab CI the real values come from a File-type CI/CD variable (TF_VARS_FILE),
+# so the lab's real addressing never lands in the repository.
+
+vsphere_server               = "vcenter.lab.local"
+vsphere_allow_unverified_ssl = true
+
+datacenter = "DC-Lab"
+cluster    = "Cluster-01"
+datastore  = "datastore-ssd"
+network    = "VM-Network"
+template   = "tpl-ubuntu-2404"
+
+domain       = "lab.local"
+ipv4_gateway = "10.10.0.1"
+dns_servers  = ["10.10.0.10", "10.10.0.11"]
+
+vms = {
+  "mon-01" = {
+    ip        = "10.10.0.21"
+    cpu       = 4
+    memory_mb = 8192
+    disk_gb   = 80
+    groups    = ["monitoring", "docker_hosts"]
+  }
+  "app-01" = {
+    ip     = "10.10.0.31"
+    groups = ["docker_hosts"]
+  }
+  "app-02" = {
+    ip     = "10.10.0.32"
+    groups = ["docker_hosts"]
+  }
+}

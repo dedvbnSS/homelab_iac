@@ -1,0 +1,26 @@
+---
+common_timezone: Etc/UTC
+
+common_packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - htop
+  - vim
+  - chrony
+  - openssh-server
+  - unattended-upgrades
+
+common_ntp_servers:
+  - pool.ntp.org
+
+# Example: http://apt-cache.lab.local:3142 (Apt-Cacher-NG). Empty = no proxy.
+common_apt_proxy: ""
+
+# List of {name, ssh_keys} dicts. Each user gets passwordless sudo.
+common_admin_users: []
+
+common_ssh_password_authentication: false
+common_ssh_permit_root_login: "no"
+
+common_unattended_upgrades: true

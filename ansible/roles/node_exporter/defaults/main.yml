@@ -1,0 +1,18 @@
+---
+node_exporter_version: "1.13.1"
+node_exporter_listen_address: "0.0.0.0:9100"
+node_exporter_user: node_exporter
+
+# Prometheus textfile collector: drop *.prom files here from cron jobs or scripts.
+node_exporter_textfile_dir: /var/lib/node_exporter/textfile
+
+node_exporter_extra_args:
+  - --collector.systemd
+  - --collector.textfile.directory={{ node_exporter_textfile_dir }}
+
+node_exporter_arch_map:
+  x86_64: amd64
+  aarch64: arm64
+node_exporter_arch: "{{ node_exporter_arch_map[ansible_facts['architecture']] }}"
+node_exporter_release: "node_exporter-{{ node_exporter_version }}.linux-{{ node_exporter_arch }}"
+node_exporter_url: "https://github.com/prometheus/node_exporter/releases/download/v{{ node_exporter_version }}"

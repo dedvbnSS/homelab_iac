@@ -1,0 +1,13 @@
+---
+- name: Base configuration for every host
+  hosts: all
+  become: true
+  roles:
+    - role: common
+    - role: node_exporter
+
+- name: Docker hosts
+  hosts: docker_hosts
+  become: true
+  roles:
+    - role: docker

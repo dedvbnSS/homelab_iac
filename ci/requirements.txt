@@ -1,0 +1,6 @@
+# Python tooling for CI (GitLab and GitHub Actions) and local development.
+ansible==15.1.0
+ansible-lint==26.11.1
+molecule==26.12.0
+molecule-plugins[docker]==26.11.0
+docker==7.2.0

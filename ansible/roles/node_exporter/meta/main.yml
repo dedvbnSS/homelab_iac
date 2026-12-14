@@ -1,0 +1,15 @@
+---
+galaxy_info:
+  role_name: node_exporter
+  namespace: dedvbnss
+  author: dedvbnSS
+  description: Installs Prometheus node_exporter from the official release as a hardened systemd service.
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Ubuntu
+      versions: [noble]
+    - name: Debian
+      versions: [bookworm]
+  galaxy_tags: [prometheus, monitoring, exporter]
+dependencies: []
