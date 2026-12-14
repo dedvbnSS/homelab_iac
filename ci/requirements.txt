@@ -1,4 +1,5 @@
 # Python tooling for CI (GitLab and GitHub Actions) and local development.
+# Needs Python 3.13+ (ansible 15 requires it).
 ansible==15.1.0
 ansible-lint==26.11.1
 molecule==26.12.0
